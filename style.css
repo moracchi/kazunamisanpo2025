@@ -18,6 +18,7 @@
     --bg-light: #F8F9FA;
     --shadow-light: rgba(0, 0, 0, 0.1);
     --shadow-medium: rgba(0, 0, 0, 0.15);
+    --shadow-strong: rgba(0, 0, 0, 0.25);
 }
 
 html {
@@ -28,7 +29,7 @@ html {
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 
                  'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
-    line-height: 1.7;
+    line-height: 1.8;
     color: var(--text-dark);
     background: linear-gradient(135deg, var(--bg-light) 0%, var(--snow-white) 100%);
     overflow-x: hidden;
@@ -251,6 +252,33 @@ img {
 }
 
 /* ==============================================
+   装飾的ディバイダー
+   ============================================== */
+.decorative-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 3rem 0;
+    padding: 2rem 0;
+}
+
+.divider-icon {
+    font-size: 1.5rem;
+    color: var(--christmas-gold);
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+.divider-line {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--christmas-gold) 50%, 
+        transparent 100%);
+}
+
+/* ==============================================
    セクションタイトル
    ============================================== */
 .section-title {
@@ -288,6 +316,12 @@ img {
     padding: 2rem;
     box-shadow: 0 4px 15px var(--shadow-light);
     border: 2px solid var(--christmas-gold);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.route-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px var(--shadow-medium);
 }
 
 .route-info {
@@ -357,7 +391,7 @@ img {
 
 .spot-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 30px var(--shadow-medium);
+    box-shadow: 0 12px 35px var(--shadow-strong);
 }
 
 /* スポット時刻表示 */
@@ -383,21 +417,45 @@ img {
     width: 100%;
     overflow: hidden;
     background: #f0f0f0;
+    position: relative;
+}
+
+/* 画像オーバーレイエフェクト */
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 50%,
+        rgba(0, 0, 0, 0.7) 100%
+    );
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.spot-card:hover .image-overlay {
+    opacity: 1;
+}
+
+.overlay-text {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 /* スポット1: おりがみ会館（縦長画像 0.79:1） */
-.spot-section:nth-of-type(2) .spot-image {
-    height: 340px;
-}
-
-.spot-section:nth-of-type(2) .spot-image img {
-    object-fit: cover;
-    object-position: center;
-}
-
-/* スポット2: 東京都水道博物館（超横長画像 2.09:1） */
 .spot-section:nth-of-type(3) .spot-image {
-    height: 240px;
+    height: 340px;
 }
 
 .spot-section:nth-of-type(3) .spot-image img {
@@ -405,12 +463,22 @@ img {
     object-position: center;
 }
 
+/* スポット2: 東京都水道博物館（超横長画像 2.09:1） */
+.spot-section:nth-of-type(5) .spot-image {
+    height: 240px;
+}
+
+.spot-section:nth-of-type(5) .spot-image img {
+    object-fit: cover;
+    object-position: center;
+}
+
 /* スポット3: 小石川後楽園（横長画像 1.33:1） */
-.spot-section:nth-of-type(4) .spot-image {
+.spot-section:nth-of-type(7) .spot-image {
     height: 260px;
 }
 
-.spot-section:nth-of-type(4) .spot-image img {
+.spot-section:nth-of-type(7) .spot-image img {
     object-fit: cover;
     object-position: center;
 }
@@ -447,22 +515,208 @@ img {
     transform: scale(1.02);
 }
 
-/* スポットコンテンツ */
+/* ==============================================
+   スポットコンテンツ
+   ============================================== */
 .spot-content {
-    padding: 1.5rem;
+    padding: 2rem 1.5rem;
+}
+
+.spot-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.spot-icon {
+    font-size: 2rem;
 }
 
 .spot-title {
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--christmas-green);
-    margin-bottom: 0.75rem;
+    margin: 0;
 }
 
-.spot-description {
+.spot-description-short {
     font-size: 1rem;
     color: var(--text-light);
-    line-height: 1.6;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.spot-description-detail {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-left: 4px solid var(--christmas-gold);
+    padding: 1.25rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.spot-description-detail p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* タグ */
+.spot-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    background: linear-gradient(135deg, var(--christmas-red), var(--christmas-green));
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+    box-shadow: 0 2px 5px var(--shadow-light);
+    transition: transform 0.2s ease;
+}
+
+.tag:hover {
+    transform: translateY(-2px);
+}
+
+/* ==============================================
+   メニューアコーディオン
+   ============================================== */
+.menu-accordion {
+    margin: 2rem 0;
+    border: 2px solid var(--christmas-gold);
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+}
+
+.menu-toggle {
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(135deg, var(--christmas-gold) 0%, #e8c24d 100%);
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.menu-toggle:hover {
+    background: linear-gradient(135deg, #e8c24d 0%, var(--christmas-gold) 100%);
+}
+
+.menu-toggle-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.05em;
+}
+
+.menu-toggle-icon {
+    font-size: 1rem;
+    color: white;
+    transition: transform 0.3s ease;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon {
+    transform: rotate(180deg);
+}
+
+.menu-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+    background: #fffef8;
+}
+
+.menu-content.open {
+    max-height: 2000px;
+}
+
+.menu-section {
+    padding: 1.5rem;
+    border-bottom: 1px solid #f0e8d0;
+}
+
+.menu-section:last-child {
+    border-bottom: none;
+}
+
+.menu-category {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--christmas-red);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+.menu-item {
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    line-height: 1.8;
+    margin: 0.5rem 0;
+    padding-left: 1rem;
+    position: relative;
+}
+
+.menu-item::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--christmas-gold);
+    font-weight: bold;
+}
+
+.menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-list .menu-item {
+    padding-left: 1.5rem;
+}
+
+.menu-list .menu-item::before {
+    content: '◆';
+    left: 0.5rem;
+}
+
+.menu-item.premium {
+    color: var(--christmas-red);
+    font-weight: 600;
+}
+
+.menu-item .price {
+    display: inline-block;
+    margin-left: 0.5rem;
+    font-weight: 700;
+    color: var(--christmas-gold);
+}
+
+.menu-note {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-style: italic;
+    margin-top: 0.5rem;
+}
+
+.menu-note.special {
+    background: linear-gradient(135deg, #fff8e1 0%, #ffffff 100%);
+    padding: 0.75rem;
+    border-radius: 6px;
+    border-left: 3px solid var(--christmas-gold);
+    font-style: normal;
+    margin-top: 1rem;
 }
 
 /* ==============================================
@@ -594,18 +848,22 @@ img {
         margin-bottom: 4rem;
     }
     
+    .spot-content {
+        padding: 2.5rem 2rem;
+    }
+    
     /* スポット1: おりがみ会館（縦長画像） */
-    .spot-section:nth-of-type(2) .spot-image {
+    .spot-section:nth-of-type(3) .spot-image {
         height: 400px;
     }
     
     /* スポット2: 水道博物館（超横長画像） */
-    .spot-section:nth-of-type(3) .spot-image {
+    .spot-section:nth-of-type(5) .spot-image {
         height: 280px;
     }
     
     /* スポット3: 小石川後楽園（横長画像） */
-    .spot-section:nth-of-type(4) .spot-image {
+    .spot-section:nth-of-type(7) .spot-image {
         height: 320px;
     }
     
@@ -636,17 +894,17 @@ img {
     }
     
     /* スポット1: おりがみ会館（縦長画像） */
-    .spot-section:nth-of-type(2) .spot-image {
+    .spot-section:nth-of-type(3) .spot-image {
         height: 450px;
     }
     
     /* スポット2: 水道博物館（超横長画像） */
-    .spot-section:nth-of-type(3) .spot-image {
+    .spot-section:nth-of-type(5) .spot-image {
         height: 320px;
     }
     
     /* スポット3: 小石川後楽園（横長画像） */
-    .spot-section:nth-of-type(4) .spot-image {
+    .spot-section:nth-of-type(7) .spot-image {
         height: 360px;
     }
     
@@ -694,5 +952,9 @@ img {
     
     body {
         background: white;
+    }
+    
+    .menu-content {
+        max-height: none !important;
     }
 }

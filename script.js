@@ -87,6 +87,29 @@ function initScrollAnimations() {
 }
 
 /* ==============================================
+   メニューアコーディオン機能
+   ============================================== */
+/**
+ * メニューのアコーディオン開閉機能
+ */
+function initMenuAccordion() {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menuContent = document.querySelector('.menu-content');
+    
+    if (!menuToggle || !menuContent) return;
+    
+    menuToggle.addEventListener('click', function() {
+        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+        
+        // aria-expanded属性を切り替え
+        this.setAttribute('aria-expanded', !isExpanded);
+        
+        // メニューコンテンツの表示/非表示を切り替え
+        menuContent.classList.toggle('open');
+    });
+}
+
+/* ==============================================
    スムーススクロール機能
    ============================================== */
 /**
@@ -187,6 +210,9 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // スクロールアニメーションの初期化
     initScrollAnimations();
+    
+    // メニューアコーディオンの初期化
+    initMenuAccordion();
     
     // スムーススクロールの初期化
     initSmoothScroll();
